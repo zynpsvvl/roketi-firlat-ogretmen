@@ -16,11 +16,9 @@ Oyunu açmak için: https://zynpsvvl.github.io/roketi-firlat-ogretmen/
 
 ## Kullanmak için ne gerekiyor
 
-Oyunu sınıfta oynatmak için hiçbir şey kurmanız gerekmiyor, linki açmanız yeterli.
+Hiçbir şey kurmanız gerekmiyor, linki açmanız yeterli. Akıllı tahtada sınıfça oynatabilir, linki öğrencilerinizle paylaşıp evde oynamalarını isteyebilirsiniz.
 
-Öğrencilerin evde ne yaptığını görmek isterseniz Öğretmen Masası'nı kurabilirsiniz. Kurulum bir kez yapılıyor ve yaklaşık 10 dakika sürüyor: https://zynpsvvl.github.io/ogretmen-masasi/
-
-Kurulumun sonunda size özel bir öğrenci linki çıkıyor. Bu linkten oynayan öğrencilerin sonuçları sizin Google hesabınızdaki tabloya yazılıyor. O tabloyu sizden başkası göremiyor.
+Oyun öğrenci bilgisi toplamıyor, sonuçlar hiçbir yere gönderilmiyor. Öğrencinin yazdığı isim ve sonuçları yalnızca oynadığı cihazda kalıyor. Öğretmen düğmesinden o cihazda kimin oynadığını ve en çok hangi sorularda yanlış yapıldığını görebilirsiniz.
 
 ## Geri bildirim
 

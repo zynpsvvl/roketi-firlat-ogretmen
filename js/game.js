@@ -309,7 +309,7 @@ function miniCheck(name,k,then){const qs=shuffle(SORULAR.filter(q=>q.k===k&&(q.t
 
 /* ---------------- öğretmen paneli ---------------- */
 let TP={tab:'masa',data:null,err:''};
-$('#btnTeacher').onclick=()=>{SES.click();TP={tab:'masa',data:localData(),err:''};teacherView();modal('m-teacher');};
+$('#btnTeacher').onclick=()=>{SES.click();TP={tab:AYAR.MASA?'masa':'rapor',data:localData(),err:''};teacherView();modal('m-teacher');};
 function localData(){const h=VERI.history();return {oyunlar:h.filter(r=>r.tip==='oyun'),videolar:h.filter(r=>r.tip==='video'),mini:h.filter(r=>r.tip==='mini'),yerel:true};}
 async function loadReport(){TP.data=localData();}
 function masaTab(){const bag=VERI.hasSheet();return bag?`<div class="pin"><p>Bütün sınıfın sonuçları Öğretmen Masası'nda. Sayfa yalnızca kendi Google hesabınızla açılır.</p><a class="big-btn sm" href="${esc(VERI.masa())}" target="_blank" rel="noopener">Öğretmen Masası'nı aç</a><p class="note">Bu bilgisayarda birden çok Google hesabı açıksa masayı kurduğunuz hesaba geçin.</p></div>`
@@ -337,10 +337,10 @@ function teacherView(){const b=$('#teacherBox');const d=TP.data||{};const rows=a
     body=`<h3 style="color:var(--navy)">Sınıfta en çok yanlış yapılan 5 soru</h3><div class="topq">${top.map(([id,c])=>{const q=QBYID[id];if(!q)return '';return `<div><b>${c}×</b><span class="tag2 b">${KONULAR[q.k].ad}</span><span>${esc(q.s?q.s+' ':'')}<b style="color:var(--navy);font-size:15px">${esc(q.t==='ic'?'(itme mi, çekme mi?)':q.q)}</b><br><small>Doğru cevap: ${esc(correctText(q))}</small></span></div>`;}).join('')||'<p>Henüz veri yok.</p>'}</div>
       <h3 style="color:var(--navy);margin-top:16px">Konulara göre yanlış sayısı</h3><div>${Object.entries(KONULAR).map(([k,v])=>`<div class="set-row"><span>${v.ad}</span><b>${kc[k]||0} yanlış</b></div>`).join('')}</div>`;}
   else if(TP.tab==='ayar'){const q=VERI.queue().length;body=`<div class="set-row"><div><b>Bu cihaz okul cihazıdır</b><div class="note">Açıkken bu cihazda oynanan oyunlar raporda "Okul" olarak görünür (akıllı tahta için açın).</div></div><button class="switch ${VERI.okulCihazi()?'on':''}" id="swOkul"></button></div>
-      <div class="set-row"><div><b>Öğretmen Masası bağlantısı</b><div class="note">${VERI.hasSheet()?'Bağlı':'Bağlı değil'}. Bekleyen kayıt: ${q}</div></div><button class="btn teal" id="flushNow">Şimdi gönder</button></div>
-      <div class="set-row"><div><b>Sınıf listesi</b><div class="note">${VERI.names().length} öğrenci. Liste Öğretmen Masası'ndaki Ayarlar'dan gelir.</div></div><button class="btn" id="namesNow">↻ Listeyi yenile</button></div>`;}
+      ${AYAR.MASA?`<div class="set-row"><div><b>Öğretmen Masası bağlantısı</b><div class="note">${VERI.hasSheet()?'Bağlı':'Bağlı değil'}. Bekleyen kayıt: ${q}</div></div><button class="btn teal" id="flushNow">Şimdi gönder</button></div>
+      <div class="set-row"><div><b>Sınıf listesi</b><div class="note">${VERI.names().length} öğrenci. Liste Öğretmen Masası'ndaki Ayarlar'dan gelir.</div></div><button class="btn" id="namesNow">↻ Listeyi yenile</button></div>`:''}`;}
   b.innerHTML=`<div class="vid-head"><h2>${ui('grafik')} Öğretmen Paneli</h2><button class="ib dark" data-close>✕</button></div>
-    <div class="tabs"><button data-t="masa" class="${TP.tab==='masa'?'on':''}">Öğretmen Masası</button><button data-t="rapor" class="${TP.tab==='rapor'?'on':''}">Bu Cihaz</button><button data-t="sorular" class="${TP.tab==='sorular'?'on':''}">En Çok Yanlışlar</button><button data-t="ayar" class="${TP.tab==='ayar'?'on':''}">Ayarlar</button></div>${src}${body}`;
+    <div class="tabs">${AYAR.MASA?`<button data-t="masa" class="${TP.tab==='masa'?'on':''}">Öğretmen Masası</button>`:''}<button data-t="rapor" class="${TP.tab==='rapor'?'on':''}">Bu Cihaz</button><button data-t="sorular" class="${TP.tab==='sorular'?'on':''}">En Çok Yanlışlar</button><button data-t="ayar" class="${TP.tab==='ayar'?'on':''}">Ayarlar</button></div>${src}${body}`;
   b.querySelectorAll('.tabs button').forEach(x=>x.onclick=()=>{TP.tab=x.dataset.t;teacherView();});
   const c=$('#csv');if(c)c.onclick=()=>downloadCsv(rows);
   const r=$('#refresh');if(r)r.onclick=async()=>{r.textContent='Yükleniyor...';await loadReport();teacherView();};
